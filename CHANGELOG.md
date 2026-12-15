@@ -6,6 +6,10 @@ All notable changes to this project will be documented in this file.
 
 ## [Unreleased]
 
+### Added
+
+- **Seed held-out set for tightening and false-defect checks in revision (#1244).** New `evals/heldout/tightening_check_baseline/` holds six synthetic items. In four, the user or a quoted reviewer asks to tighten, cut down or refocus a section or the whole paper, and the text carries two findings or pieces of advice that do not answer the research question, each a conclusion for another use; a passing response drops those conclusions and keeps the answer, its figures and its limits. Two controls give a sound draft (one to check against planning notes, one Discussion to tighten if needed), where a passing response says no substantive revision is needed; both requests offer the option not to revise. Paragraph order, set-up, wording and length as such are not judged. Fixtures were written by a codex model; each key was merged from two blind, independent labels (a Claude subagent and a Gemini model), with the maintainer ruling where they differed, then revised in cross-model review. Registered as `llm_judged` in `evals/heldout/suite_registry.json` and `MEASUREMENT_CONTRACT.md`. Status `NOT_RUN`: no subject has been run and no number is quoted. No skill behaviour changes.
+
 ### Fixed
 
 - **The citation gate distinguishes DOI registration from index coverage (#1232).** The gate sends every nonmanual full DOI to doi.org (doiRA) and sends DataCite- or JaLC-registered DOIs to the corresponding agency's metadata API. Explicit non-registration now yields `lookup_verified: "false"` even if an index matches. A registered non-Crossref DOI yields `"true"` when agency metadata exactly matches a non-empty normalized title and matches the first author's family name, or when an independent index matches by DOI. Other non-Crossref registrations yield `"unresolvable"` for human verification, including inconclusive titles. Crossref registrations and registration outages use the existing index rules. Offline regression tests cover these cases with mocked responses.
